@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Calculator, Check, Landmark, PiggyBank, TrendingUp, Wallet } from "lucide-react";
+import { Calculator, Check, Landmark, MapPinned, PiggyBank, TrendingUp, Wallet } from "lucide-react";
 import AffordabilityCalculator from "@/components/calculators/AffordabilityCalculator";
 import { Section, Stat } from "@/components/page-shell";
 import { ToolCard } from "@/components/tool-card";
@@ -24,6 +24,12 @@ const TOOLS = [
     title: "Kreditna sposobnost",
     description: "Koliko kredita lahko dobite glede na plačo, obveznosti in polog.",
     icon: Wallet,
+  },
+  {
+    href: "/kje-si-lahko-privoscim-stanovanje",
+    title: "Zemljevid cen",
+    description: "V katerih občinah vaš proračun zadošča za stanovanje želene velikosti.",
+    icon: MapPinned,
   },
   {
     href: "/izracun-kredita",
