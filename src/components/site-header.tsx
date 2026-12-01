@@ -10,13 +10,13 @@ export function SiteHeader() {
           <Link href="/" className="shrink-0" aria-label="Stanovanjski problem, domov">
             <Logo />
           </Link>
-          <nav aria-label="Glavna navigacija" className="hidden lg:block">
+          <nav aria-label="Glavna navigacija" className="hidden xl:block">
             <ul className="flex items-center gap-1 text-sm font-medium">
               {NAV.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex h-10 items-center whitespace-nowrap rounded-full px-3.5 text-foreground/70 transition-colors hover:bg-secondary hover:text-foreground"
+                    className="inline-flex h-10 items-center whitespace-nowrap rounded-full px-3 text-foreground/70 transition-colors hover:bg-secondary hover:text-foreground"
                   >
                     {item.label}
                   </Link>
@@ -33,7 +33,7 @@ export function SiteHeader() {
         </div>
       </div>
       {/* Phones and tablets: one swipeable row of sections. */}
-      <nav aria-label="Navigacija po orodjih" className="border-t border-border/70 lg:hidden">
+      <nav aria-label="Navigacija po orodjih" className="border-t border-border/70 xl:hidden">
         <ul className="no-scrollbar mx-auto flex max-w-6xl gap-1 overflow-x-auto px-3 py-1.5 text-sm font-medium md:px-6">
           {NAV.map((item) => (
             <li key={item.href} className="shrink-0">

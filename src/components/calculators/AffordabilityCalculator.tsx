@@ -5,7 +5,8 @@ import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { MoneyField, NumberField, ResultRow } from "@/components/field";
 import { RULES } from "@/data/rules";
-import { annuity, principalFromPayment } from "@/lib/loan";
+import { budget } from "@/lib/affordability";
+import { annuity } from "@/lib/loan";
 import { eur, pct } from "@/lib/format";
 
 interface Props {
@@ -23,21 +24,14 @@ export default function AffordabilityCalculator({ defaultRate = 3.2 }: Props) {
   const [sqm, setSqm] = useState(4000);
 
   const r = useMemo(() => {
-    const inc = income || 0;
-    const d = debts || 0;
-    const n = isFinite(borrowers) && borrowers >= 1 ? Math.round(borrowers) : 1;
     const i = isFinite(rate) ? rate : 0;
     const y = isFinite(years) && years > 0 ? years : 1;
-    const byDsti = inc * RULES.dstiMax - d;
-    const byRemaining = inc - d - RULES.minRemaining * n;
-    const payment = Math.max(0, Math.min(byDsti, byRemaining));
-    const loan = principalFromPayment(payment, i, y);
-    const price = loan + (savings || 0);
+    const { payment, loan, price, limitedBy } = budget({ income, borrowers, debts, savings, ratePct: rate, years });
     return {
       payment,
       loan,
       price,
-      limitedBy: payment <= 0 ? "none" : byDsti <= byRemaining ? "dsti" : "remaining",
+      limitedBy,
       ltv: price > 0 ? loan / price : 0,
       ownShareNeeded: loan / RULES.ltvRecommended - loan,
       stressed: annuity(loan, i + 2, y),
