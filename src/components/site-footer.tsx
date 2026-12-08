@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
+import { BANK_PAGES } from "@/lib/bank-pages";
 import { NAV } from "@/lib/site";
 
 export function SiteFooter() {
   return (
     <footer className="mt-20 bg-foreground text-background md:mt-28">
       <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="max-w-sm space-y-3">
             <Logo inverted />
             <p className="text-sm leading-relaxed text-background/65">
@@ -21,6 +22,18 @@ export function SiteFooter() {
                 <li key={item.href}>
                   <Link href={item.href} className="inline-flex h-9 items-center text-background/85 hover:text-background hover:underline">
                     {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <div className="text-xs font-semibold uppercase tracking-wider text-background/50">Krediti po bankah</div>
+            <ul className="mt-3 space-y-1 text-sm">
+              {BANK_PAGES.map((b) => (
+                <li key={b.slug}>
+                  <Link href={`/stanovanjski-kredit/${b.slug}`} className="inline-flex h-9 items-center text-background/85 hover:text-background hover:underline">
+                    {b.label}
                   </Link>
                 </li>
               ))}
