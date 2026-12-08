@@ -7,7 +7,7 @@ export const RULES = {
   minRemaining: 745,
   /** Recommended (not binding) share of the property value a bank finances for a primary home. */
   ltvRecommended: 0.8,
-  checked: "2026-12-01",
+  checked: "2026-12-08",
   sourceUrl:
     "https://www.bsi.si/sl/financna-stabilnost/makrobonitetni-instrumenti/makrobonitetne-omejitve-kreditiranja-prebivalstva-veljavno-od-1-julija-2023-dalje",
 } as const;

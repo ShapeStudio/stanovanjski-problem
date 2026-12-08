@@ -8,7 +8,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { BANKS, BANKS_CHECKED } from "@/data/banks";
 import { CHART } from "@/lib/chart";
 import { getSeries, joinSeries, latest } from "@/lib/ecb";
-import { pct, period } from "@/lib/format";
+import { bankPath } from "@/lib/bank-pages";
+import { pct, period, slDate } from "@/lib/format";
 
 // Refresh the ECB statistics once a day.
 export const revalidate = 86400;
@@ -19,11 +20,6 @@ export const metadata: Metadata = {
     "Trenutne obrestne mere za stanovanjski kredit po bankah v Sloveniji: fiksna in spremenljiva mera, stroški odobritve, EOM in izračun obroka za vaš znesek.",
   alternates: { canonical: "/primerjava-stanovanjskih-kreditov" },
 };
-
-function slDate(iso: string) {
-  const [y, m, d] = iso.split("-").map(Number);
-  return `${d}. ${m}. ${y}`;
-}
 
 export default async function Page() {
   const [si, ea, aprc, variable, fixedLong, e6, e3] = await Promise.all([
@@ -136,7 +132,11 @@ export default async function Page() {
               <TableBody>
                 {BANKS.map((b) => (
                   <TableRow key={b.id}>
-                    <TableCell className="font-medium">{b.name}</TableCell>
+                    <TableCell className="font-medium">
+                      <Link href={bankPath(b.id)} className="underline-offset-4 hover:underline">
+                        {b.name}
+                      </Link>
+                    </TableCell>
                     <TableCell className="tabular-nums">
                       {pct(b.fixed[0].value)}
                       {b.fixed.length > 1 && ` do ${pct(b.fixed[b.fixed.length - 1].value)}`}

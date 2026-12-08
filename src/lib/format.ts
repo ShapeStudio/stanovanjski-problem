@@ -30,3 +30,9 @@ export function period(p: string, long = false): string {
   const i = parseInt(m, 10) - 1;
   return `${(long ? MONTHS_LONG : MONTHS)[i] ?? m} ${y}`;
 }
+
+/** "2026-12-08" → "8. 12. 2026". */
+export function slDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d}. ${m}. ${y}`;
+}

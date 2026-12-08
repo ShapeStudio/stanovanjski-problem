@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { BANK_PAGES } from "@/lib/bank-pages";
 import { NAV, SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -10,6 +11,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.8,
+    })),
+    ...BANK_PAGES.map((b) => ({
+      url: `${SITE_URL}/stanovanjski-kredit/${b.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
     })),
   ];
 }

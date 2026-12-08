@@ -5,6 +5,7 @@ import AffordabilityCalculator from "@/components/calculators/AffordabilityCalcu
 import { Section, Stat } from "@/components/page-shell";
 import { ToolCard } from "@/components/tool-card";
 import { Button } from "@/components/ui/button";
+import { BANK_PAGES } from "@/lib/bank-pages";
 import { getSeries, latest } from "@/lib/ecb";
 import { pct, period } from "@/lib/format";
 
@@ -151,6 +152,21 @@ export default async function Home() {
             <ToolCard key={t.href} {...t} />
           ))}
         </div>
+      </Section>
+
+      <Section
+        title="Stanovanjski kredit po bankah"
+        description="Objavljene obrestne mere, stroški in pogoji posamezne banke na eni strani."
+      >
+        <ul className="flex flex-wrap gap-2.5">
+          {BANK_PAGES.map((b) => (
+            <li key={b.slug}>
+              <Button asChild variant="outline">
+                <Link href={`/stanovanjski-kredit/${b.slug}`}>{b.label}</Link>
+              </Button>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section>
