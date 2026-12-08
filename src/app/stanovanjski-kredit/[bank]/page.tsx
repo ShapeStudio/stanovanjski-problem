@@ -258,21 +258,21 @@ export default async function Page({ params }: { params: Promise<{ bank: string 
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Obrestna mera</TableHead>
-                  <TableHead className="text-right">{bank.shortName ?? bank.name}</TableHead>
-                  <TableHead className="text-right">Najnižja</TableHead>
-                  <TableHead className="text-right">Najvišja</TableHead>
+                  <TableHead className="px-2.5 sm:px-4">Mera</TableHead>
+                  <TableHead className="px-2.5 text-right sm:px-4">Ta banka</TableHead>
+                  <TableHead className="px-2.5 text-right sm:px-4">Najnižja</TableHead>
+                  <TableHead className="px-2.5 text-right sm:px-4">Najvišja</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {compare.map((r) => (
                   <TableRow key={r.label}>
-                    <TableCell>{r.label}</TableCell>
-                    <TableCell className="text-right font-medium tabular-nums">
-                      {r.own == null ? <span className="font-normal text-muted-foreground">ne objavlja</span> : pct(r.own)}
+                    <TableCell className="px-2.5 sm:px-4">{r.label}</TableCell>
+                    <TableCell className="px-2.5 text-right font-medium tabular-nums sm:px-4">
+                      {r.own == null ? <span className="font-normal text-muted-foreground">ni objave</span> : pct(r.own)}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">{pct(r.min)}</TableCell>
-                    <TableCell className="text-right tabular-nums">{pct(r.max)}</TableCell>
+                    <TableCell className="whitespace-nowrap px-2.5 text-right tabular-nums sm:px-4">{pct(r.min)}</TableCell>
+                    <TableCell className="whitespace-nowrap px-2.5 text-right tabular-nums sm:px-4">{pct(r.max)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
