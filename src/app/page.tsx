@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Calculator, Check, Landmark, MapPinned, PiggyBank, TrendingUp, Wallet } from "lucide-react";
+import { Calculator, Check, Coins, Landmark, MapPinned, PiggyBank, TrendingUp, Wallet } from "lucide-react";
 import AffordabilityCalculator from "@/components/calculators/AffordabilityCalculator";
 import { Section, Stat } from "@/components/page-shell";
 import { ToolCard } from "@/components/tool-card";
@@ -55,6 +55,12 @@ const TOOLS = [
     title: "Varčevanje za polog",
     description: "Koliko lahko privarčujete do nakupa z rednim mesečnim vložkom.",
     icon: PiggyBank,
+  },
+  {
+    href: "/obrestne-mere-za-depozite",
+    title: "Obrestne mere za depozite",
+    description: "Objavljene obrestne mere za vezane depozite po bankah in dobi vezave.",
+    icon: Coins,
   },
 ];
 

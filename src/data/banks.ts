@@ -3,7 +3,7 @@
 // each bank publishes for a mortgage-secured loan; `conditions` says what that tier requires.
 // Nothing here is estimated: a missing value means the bank does not publish it.
 
-export const BANKS_CHECKED = "2026-12-08";
+export const BANKS_CHECKED = "2026-12-15";
 
 /** Value that applies to loans of up to `maxYears`. Bands are listed shortest first. */
 export interface Band {
@@ -136,7 +136,7 @@ export const BANKS: BankOffer[] = [
     shortName: "UniCredit",
     url: "https://www.unicreditbank.si/si/prebivalstvo/kreditiranje/stanovanjski-kredit.html",
     source: "https://krediti.unicreditbank.si/#/stanovanjski-kredit/izracun",
-    sourceDate: "1. 12. 2026",
+    sourceDate: "15. 12. 2026",
     fixed: [
       { maxYears: 10, value: 3.25 },
       { maxYears: 20, value: 3.55 },
@@ -213,7 +213,7 @@ export const BANKS: BankOffer[] = [
     name: "Sparkasse",
     url: "https://www.sparkasse.si/sl/prebivalstvo/krediti/stanovanjski-kredit",
     source: "https://www.sparkasse.si/sl/prebivalstvo/orodja/kalkulatorji/izracun-kredita?creditType=2",
-    sourceDate: "1. 12. 2026",
+    sourceDate: "15. 12. 2026",
     fixed: [
       { maxYears: 10, value: 3.5 },
       { maxYears: 15, value: 3.8 },
@@ -223,7 +223,7 @@ export const BANKS: BankOffer[] = [
     margin: [
       { maxYears: 10, value: 1.1 },
       { maxYears: 15, value: 1.2 },
-      { maxYears: 20, value: 1.25 },
+      { maxYears: 25, value: 1.25 },
       { maxYears: 30, value: 1.4 },
     ],
     fee: null,

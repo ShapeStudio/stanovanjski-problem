@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { BANK_PAGES } from "@/lib/bank-pages";
-import { NAV } from "@/lib/site";
+import { MORE, NAV } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -18,7 +18,7 @@ export function SiteFooter() {
           <div>
             <div className="text-xs font-semibold uppercase tracking-wider text-background/50">Orodja</div>
             <ul className="mt-3 space-y-1 text-sm">
-              {NAV.map((item) => (
+              {[...NAV, ...MORE].map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="inline-flex h-9 items-center text-background/85 hover:text-background hover:underline">
                     {item.label}
