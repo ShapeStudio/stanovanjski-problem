@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AffordabilityCalculator from "@/components/calculators/AffordabilityCalculator";
 import { Faq, PageIntro, Prose } from "@/components/page-shell";
-import { RULES } from "@/data/rules";
+import { MIN_REMAINING, RULES, minRemainingNext } from "@/data/rules";
 import { getSeries, latest } from "@/lib/ecb";
-import { eur } from "@/lib/format";
+import { eur, slDate } from "@/lib/format";
 
 // Refresh the ECB statistics once a day.
 export const revalidate = 86400;
@@ -18,6 +18,15 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const si = latest(await getSeries("siHousing", 3));
+  // Banka Slovenije changes the minimum remaining amount on set dates; say which one applies now.
+  const next = minRemainingNext();
+  const current = MIN_REMAINING.filter((s) => s.value === RULES.minRemaining).pop()!;
+  const before = MIN_REMAINING[MIN_REMAINING.indexOf(current) - 1];
+  const remainingNote = next
+    ? `Od ${slDate(next.from)} bo ta znesek ${eur(next.value)}.`
+    : before
+      ? `Znesek velja od ${slDate(current.from)}, pred tem je bil ${eur(before.value)}.`
+      : "";
   return (
     <>
       <PageIntro title="Izračun kreditne sposobnosti" eyebrow="Koliko kredita lahko dobim">
@@ -42,8 +51,8 @@ export default async function Page() {
           </li>
           <li>
             <strong>Znesek, ki vam mora ostati.</strong> Po plačilu vseh obrokov vam mora ostati najmanj{" "}
-            {eur(RULES.minRemaining)} na mesec (znesek za leto 2026). Če preživljate družinske člane, banka
-            ta znesek zanje poveča, zato je lahko vaša dejanska kreditna sposobnost nižja od izračunane.
+            {eur(RULES.minRemaining)} na mesec. {remainingNote} Če preživljate družinske člane, banka ta
+            znesek zanje poveča, zato je lahko vaša dejanska kreditna sposobnost nižja od izračunane.
           </li>
         </ul>
         <p>
@@ -80,7 +89,7 @@ export default async function Page() {
         items={[
           {
             q: "Koliko kredita lahko dobim na svojo plačo?",
-            a: "Vsi vaši obroki skupaj smejo znašati največ 50 % neto prihodka, po plačilu pa vam mora ostati najmanj 745 EUR na mesec. Kalkulator iz najvišjega dovoljenega obroka, obrestne mere in dobe izračuna najvišji znesek kredita.",
+            a: `Vsi vaši obroki skupaj smejo znašati največ 50 % neto prihodka, po plačilu pa vam mora ostati najmanj ${eur(RULES.minRemaining)} na mesec. ${remainingNote} Kalkulator iz najvišjega dovoljenega obroka, obrestne mere in dobe izračuna najvišji znesek kredita.`,
           },
           {
             q: "Ali je izračun enak izračunu banke?",

@@ -9,3 +9,6 @@ export const NAV = [
   { href: "/euribor", label: "Euribor" },
   { href: "/kalkulator-premozenja", label: "Varčevanje" },
 ] as const;
+
+/** Pages outside the main navigation: listed in the footer, the home tool grid and the sitemap. */
+export const MORE = [{ href: "/obrestne-mere-za-depozite", label: "Obrestne mere za depozite" }] as const;
