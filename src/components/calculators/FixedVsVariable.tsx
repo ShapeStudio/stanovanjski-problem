@@ -33,8 +33,7 @@ export default function FixedVsVariable({ euribor, defaultFixed, defaultMargin }
   const breakEven = f - m;
   const steps = [-1, 1, 2, 3];
 
-  const versus = (d: number) =>
-    Math.abs(d) < 0.005 ? "enako kot fiksna" : `${eur(Math.abs(d))} ${d > 0 ? "več" : "manj"} kot fiksna`;
+  const signed = (d: number) => (Math.abs(d) < 0.5 ? "enako" : `${d > 0 ? "+" : "−"}${eur(Math.abs(d))}`);
 
   return (
     <div className="grid gap-5 lg:grid-cols-5 lg:gap-6">
@@ -84,26 +83,21 @@ export default function FixedVsVariable({ euribor, defaultFixed, defaultMargin }
         <CardContent className="divide-y divide-foreground/10 text-[15px]">
           <ResultRow
             strong
-            label="Razlika na mesec danes"
-            value={Math.abs(diff) < 0.005 ? "ni razlike" : `spremenljiva ${versus(diff)}`}
+            label="Spremenljiva danes"
+            value={Math.abs(diff) < 0.5 ? "enak obrok" : `${eur(Math.abs(diff))} ${diff > 0 ? "več" : "manj"} na mesec`}
           />
-          <ResultRow
-            label="Spremenljiva je cenejša, dokler je Euribor pod"
-            value={breakEven > 0 ? pct(breakEven) : "nikoli"}
-          />
+          <ResultRow label="Obroka sta enaka pri Euriborju" value={breakEven > 0 ? pct(breakEven) : "–"} />
           {steps.map((s) => {
-            const p = annuity(a, variableRate(euribor + s), y);
+            const level = Math.max(0, euribor + s);
+            const p = annuity(a, level + m, y);
             return (
-              <ResultRow
-                key={s}
-                label={`Euribor ${s > 0 ? "višji" : "nižji"} za ${Math.abs(s).toLocaleString("sl-SI")} odst. ${Math.abs(s) === 1 ? "točko" : "točke"}`}
-                value={`${eur(p)} (${versus(p - fixedPayment)})`}
-              />
+              <ResultRow key={s} label={`Pri Euriborju ${pct(level)}`} value={`${eur(p)} (${signed(p - fixedPayment)})`} />
             );
           })}
           <p className="pt-4 text-xs leading-relaxed text-muted-foreground">
             Obrok pri spremenljivi meri je izračunan, kot da Euribor ostane na prikazani ravni vso dobo.
-            V resnici se spreminja ob vsaki uskladitvi, zato je izračun primerjava ravni in ne napoved.
+            V oklepaju je razlika do fiksnega obroka. V resnici se Euribor spreminja ob vsaki uskladitvi,
+            zato je izračun primerjava ravni in ne napoved.
           </p>
         </CardContent>
       </Card>
