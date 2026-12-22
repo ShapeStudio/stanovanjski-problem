@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Calculator, Check, Coins, Landmark, MapPinned, PiggyBank, TrendingUp, Wallet } from "lucide-react";
+import { Calculator, Check, Coins, Landmark, Scale, MapPinned, PiggyBank, TrendingUp, Wallet } from "lucide-react";
 import AffordabilityCalculator from "@/components/calculators/AffordabilityCalculator";
 import { Section, Stat } from "@/components/page-shell";
 import { ToolCard } from "@/components/tool-card";
@@ -61,6 +61,12 @@ const TOOLS = [
     title: "Obrestne mere za depozite",
     description: "Objavljene obrestne mere za vezane depozite po bankah in dobi vezave.",
     icon: Coins,
+  },
+  {
+    href: "/fiksna-ali-spremenljiva-obrestna-mera",
+    title: "Fiksna ali spremenljiva",
+    description: "Primerjava obroka pri fiksni in spremenljivi meri ter mere obeh po bankah.",
+    icon: Scale,
   },
 ];
 

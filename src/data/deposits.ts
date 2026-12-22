@@ -6,7 +6,7 @@
 // tier is used. Nothing here is estimated: a bank without a published rate for a term has no
 // band covering it.
 
-export const DEPOSITS_CHECKED = "2026-12-15";
+export const DEPOSITS_CHECKED = "2026-12-22";
 
 /** Annual nominal rate for deposits of `from` to `to` days (both inclusive; `to` null = no upper limit). */
 export interface DepositBand {
@@ -73,7 +73,7 @@ export const DEPOSITS: DepositOffer[] = [
     name: "UniCredit Banka Slovenija",
     url: "https://www.unicreditbank.si/si/prebivalstvo/nalozbe/klasicni-depozit.html",
     source: "https://www.unicreditbank.si/si/prebivalstvo/pripomocki/obrestne-mere.html",
-    sourceDate: "16. 11. 2026",
+    sourceDate: "15. 12. 2026",
     minAmount: 500,
     // Online column of "A.3.2. Klasični depoziti"; in a branch: 0.60 / 1.10 / 1.50 / 1.70 / 1.90.
     bands: [
@@ -139,15 +139,15 @@ export const DEPOSITS: DepositOffer[] = [
     name: "Delavska hranilnica",
     url: "https://www.dh.si/doc/tarifa-in-obrestne-mere/sklep-o-obrestnih-merah.pdf",
     source: "https://www.dh.si/doc/tarifa-in-obrestne-mere/sklep-o-obrestnih-merah.pdf",
-    sourceDate: "19. 10. 2026",
+    sourceDate: "21. 12. 2026",
     minAmount: 100,
     bands: [
-      { from: 31, to: 90, rate: 0.6 },
-      { from: 91, to: 180, rate: 1.0 },
-      { from: 181, to: 270, rate: 1.2 },
-      { from: 271, to: Y, rate: 1.3 },
-      { from: Y + 1, to: 2 * Y, rate: 1.7 },
-      { from: 2 * Y + 1, to: 3 * Y, rate: 1.9 },
+      { from: 31, to: 90, rate: 0.8 },
+      { from: 91, to: 180, rate: 1.2 },
+      { from: 181, to: 270, rate: 1.4 },
+      { from: 271, to: Y, rate: 1.5 },
+      { from: Y + 1, to: 2 * Y, rate: 1.9 },
+      { from: 2 * Y + 1, to: 3 * Y, rate: 2.0 },
       { from: 3 * Y + 1, to: 4 * Y, rate: 2.0 },
       { from: 4 * Y + 1, to: 5 * Y, rate: 2.1 },
       { from: 5 * Y + 1, to: null, rate: 2.3 },

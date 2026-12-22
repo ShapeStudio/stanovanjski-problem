@@ -1,7 +1,7 @@
 import snapshot from "@/data/ecb-snapshot.json";
 
 // Public statistics from the ECB Data Portal (https://data.ecb.europa.eu).
-// Pages refetch once a day; if the API is unreachable the committed snapshot is used.
+// Pages refetch once a day; if the API is unreachable or slow the committed snapshot is used.
 
 export interface Observation {
   period: string; // YYYY-MM
@@ -31,7 +31,8 @@ const fallback = snapshot as Record<string, Observation[]>;
 export async function getSeries(name: SeriesName, months = 60): Promise<Observation[]> {
   const url = `https://data-api.ecb.europa.eu/service/data/${SERIES[name]}?format=csvdata&lastNObservations=${months}`;
   try {
-    const res = await fetch(url, { next: { revalidate: 86400 } });
+    // Without a limit a slow answer from the ECB stalls the whole page build.
+    const res = await fetch(url, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(15000) });
     if (!res.ok) throw new Error(`ECB ${res.status}`);
     const rows = parseCsv(await res.text());
     if (rows.length === 0) throw new Error("ECB empty");
