@@ -173,7 +173,8 @@ export default async function Page() {
           <Link href="/euribor">Euriborja</Link> in pribitka banke: začetni obrok je lahko nižji ali višji od
           fiksnega, odvisno od trenutnega Euriborja, pozneje pa se spreminja skupaj z njim. Več bank fiksno
           mero ponuja le do 10 ali 20 let; za daljše dobe je pogosto na voljo samo spremenljiva ali
-          kombinirana mera.
+          kombinirana mera. Obrok pri obeh in mere po bankah primerja stran{" "}
+          <Link href="/fiksna-ali-spremenljiva-obrestna-mera">fiksna ali spremenljiva obrestna mera</Link>.
         </p>
         <h2>Zakaj se vaša ponudba lahko razlikuje</h2>
         <p>

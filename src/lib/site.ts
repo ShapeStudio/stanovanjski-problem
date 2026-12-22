@@ -11,4 +11,7 @@ export const NAV = [
 ] as const;
 
 /** Pages outside the main navigation: listed in the footer, the home tool grid and the sitemap. */
-export const MORE = [{ href: "/obrestne-mere-za-depozite", label: "Obrestne mere za depozite" }] as const;
+export const MORE = [
+  { href: "/obrestne-mere-za-depozite", label: "Obrestne mere za depozite" },
+  { href: "/fiksna-ali-spremenljiva-obrestna-mera", label: "Fiksna ali spremenljiva mera" },
+] as const;

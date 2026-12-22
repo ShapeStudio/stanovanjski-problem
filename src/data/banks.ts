@@ -3,7 +3,7 @@
 // each bank publishes for a mortgage-secured loan; `conditions` says what that tier requires.
 // Nothing here is estimated: a missing value means the bank does not publish it.
 
-export const BANKS_CHECKED = "2026-12-15";
+export const BANKS_CHECKED = "2026-12-22";
 
 /** Value that applies to loans of up to `maxYears`. Bands are listed shortest first. */
 export interface Band {
@@ -97,7 +97,7 @@ export const BANKS: BankOffer[] = [
       { maxYears: 30, value: 1.65 },
     ],
     fee: NO_FEE,
-    monthlyFee: null,
+    monthlyFee: 0,
     eom: 3.85,
     eomExample: "50.000 € na 15 let, fiksna",
     maxYears: 30,
@@ -136,7 +136,7 @@ export const BANKS: BankOffer[] = [
     shortName: "UniCredit",
     url: "https://www.unicreditbank.si/si/prebivalstvo/kreditiranje/stanovanjski-kredit.html",
     source: "https://krediti.unicreditbank.si/#/stanovanjski-kredit/izracun",
-    sourceDate: "15. 12. 2026",
+    sourceDate: "22. 12. 2026",
     fixed: [
       { maxYears: 10, value: 3.25 },
       { maxYears: 20, value: 3.55 },
@@ -186,7 +186,7 @@ export const BANKS: BankOffer[] = [
     shortName: "Delavska hr.",
     url: "https://www.dh.si/krediti/stanovanjski-kredit/",
     source: "https://www.dh.si/doc/tarifa-in-obrestne-mere/sklep-o-obrestnih-merah.pdf",
-    sourceDate: "19. 10. 2026",
+    sourceDate: "21. 12. 2026",
     fixed: [
       { maxYears: 10, value: 3.1 },
       { maxYears: 20, value: 3.5 },
@@ -213,7 +213,7 @@ export const BANKS: BankOffer[] = [
     name: "Sparkasse",
     url: "https://www.sparkasse.si/sl/prebivalstvo/krediti/stanovanjski-kredit",
     source: "https://www.sparkasse.si/sl/prebivalstvo/orodja/kalkulatorji/izracun-kredita?creditType=2",
-    sourceDate: "15. 12. 2026",
+    sourceDate: "22. 12. 2026",
     fixed: [
       { maxYears: 10, value: 3.5 },
       { maxYears: 15, value: 3.8 },
@@ -294,7 +294,7 @@ export const BANKS: BankOffer[] = [
     ],
     fee: [{ maxYears: 99, pct: 1.2, min: 300, max: 800 }],
     monthlyFee: 3.9,
-    eom: 4.51,
+    eom: 4.48,
     eomExample: "100.000 € na 20 let, fiksna",
     maxYears: 30,
     conditions: "Mere »od« za stranke z računom in prilivi pri hranilnici. Fiksna do 20 let.",

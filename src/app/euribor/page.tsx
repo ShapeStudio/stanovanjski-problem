@@ -125,7 +125,9 @@ export default async function Page() {
           Na tej strani so prikazana mesečna povprečja, zato se lahko dnevna vrednost, ki jo ob uskladitvi
           uporabi vaša banka, nekoliko razlikuje. Če želite obrok, ki se ne spreminja, primerjajte ponudbe
           s fiksno obrestno mero v{" "}
-          <Link href="/primerjava-stanovanjskih-kreditov">primerjavi stanovanjskih kreditov</Link>.
+          <Link href="/primerjava-stanovanjskih-kreditov">primerjavi stanovanjskih kreditov</Link>. Kdaj se splača
+          katera, pokaže primerjava{" "}
+          <Link href="/fiksna-ali-spremenljiva-obrestna-mera">fiksne in spremenljive obrestne mere</Link>.
         </p>
       </Prose>
 
