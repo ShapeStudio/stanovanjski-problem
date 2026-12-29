@@ -62,6 +62,10 @@ export default async function Page() {
           primerjajte v <Link href="/primerjava-stanovanjskih-kreditov">primerjavi stanovanjskih kreditov</Link>.
         </p>
         <p>
+          Cene vseh občin v eni tabeli, s stranjo za vsako občino, so na seznamu{" "}
+          <Link href="/cene-stanovanj">cene stanovanj po občinah</Link>.
+        </p>
+        <p>
           Vir podatkov: Geodetska uprava Republike Slovenije, Evidenca trga nepremičnin in Register
           prostorskih enot, javno dostopni podatki na{" "}
           <a href="https://ipi.eprostor.gov.si/jgp/data" target="_blank" rel="noopener">

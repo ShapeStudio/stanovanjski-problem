@@ -6,7 +6,7 @@
 // tier is used. Nothing here is estimated: a bank without a published rate for a term has no
 // band covering it.
 
-export const DEPOSITS_CHECKED = "2026-12-22";
+export const DEPOSITS_CHECKED = "2026-12-29";
 
 /** Annual nominal rate for deposits of `from` to `to` days (both inclusive; `to` null = no upper limit). */
 export interface DepositBand {

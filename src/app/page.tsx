@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Calculator, Check, Coins, Landmark, Scale, MapPinned, PiggyBank, TrendingUp, Wallet } from "lucide-react";
+import { Building2, Calculator, Check, Coins, Landmark, Scale, MapPinned, PiggyBank, TrendingUp, Wallet } from "lucide-react";
 import AffordabilityCalculator from "@/components/calculators/AffordabilityCalculator";
 import { Section, Stat } from "@/components/page-shell";
 import { ToolCard } from "@/components/tool-card";
@@ -67,6 +67,12 @@ const TOOLS = [
     title: "Fiksna ali spremenljiva",
     description: "Primerjava obroka pri fiksni in spremenljivi meri ter mere obeh po bankah.",
     icon: Scale,
+  },
+  {
+    href: "/cene-stanovanj",
+    title: "Cene stanovanj po občinah",
+    description: "Mediana cene stanovanja na m² v vsaki občini, iz dejanskih prodaj.",
+    icon: Building2,
   },
 ];
 
