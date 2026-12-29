@@ -14,4 +14,5 @@ export const NAV = [
 export const MORE = [
   { href: "/obrestne-mere-za-depozite", label: "Obrestne mere za depozite" },
   { href: "/fiksna-ali-spremenljiva-obrestna-mera", label: "Fiksna ali spremenljiva mera" },
+  { href: "/cene-stanovanj", label: "Cene stanovanj po občinah" },
 ] as const;

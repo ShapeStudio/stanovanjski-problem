@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { BANK_PAGES } from "@/lib/bank-pages";
+import { PRICED } from "@/lib/municipalities";
 import { MORE, NAV, SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -17,6 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.7,
+    })),
+    ...PRICED.map((m) => ({
+      url: `${SITE_URL}/cene-stanovanj/${m.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.5,
     })),
   ];
 }
